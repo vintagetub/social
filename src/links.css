@@ -167,7 +167,7 @@
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  gap: 6px;
+  gap: 2px;
   margin: 36px 0 0;
   padding: 0;
   list-style: none;
@@ -176,13 +176,14 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 40px;
+  width: 36px;
   height: 40px;
   color: var(--vtb-text);
   transition: transform .15s ease;
 }
 .vtb-links__socials a:hover { transform: scale(1.12); }
 .vtb-links__socials svg { width: 26px; height: 26px; }
+.vtb-links__socials i { font-size: 24px; line-height: 1; }
 
 .vtb-links__footer {
   margin-top: 28px;

@@ -11,7 +11,8 @@ Build a small web app that replaces our Linktree (`linktr.ee/vintagetub`). It ha
 - `src/links.json` holds every section and link on the current page (profile, buttons, a "#MyVTB - Shop the Look" carousel, social icons). **Use it as the seed data.**
 - `src/links.css` and `src/links.js` hold the approved design: dark `#363a43` square buttons, Karla font, a 580px column, and a swipeable carousel. Keep this look.
 - `build.mjs` generates a static `index.html` and a Magento CMS snippet (`cms/vintagetub-links-cms.html`) from the JSON. Leave these working; the new app replaces them later, and the team decides when.
-- `icons/` holds Tabler Icons SVGs (MIT license). Reuse them.
+- `icons/` holds Tabler Icons SVGs (MIT license) for the link buttons. Reuse them.
+- Social icons use **Font Awesome 6 Free** class names (the `fa` field of each entry in `src/links.json`, e.g. `fa-brands fa-tiktok`). Keep this in the app so editors pick a social icon by Font Awesome name rather than uploading SVGs. The app is separate from Magento, so load Font Awesome 6 Free itself (CDN with an integrity hash, or self-hosted). Ignore the `fa5`/`svg` fields; those exist only for the Magento CMS snippet.
 - `README.md` explains the current setup.
 
 Known facts about the current content:

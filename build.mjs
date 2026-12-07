@@ -90,7 +90,24 @@ function renderSection(section, idx) {
   </section>`;
 }
 
-function renderSocials() {
+// Social icons use Font Awesome classes:
+//   'fa6' -> Font Awesome 6 Free (static page / future app; loaded from the CDN below)
+//   'fa5' -> Font Awesome 5 Pro classes that vintagetub.com's theme already loads (CMS snippet).
+// FA5 has no X logo, so an entry with fa5: null falls back to its bundled SVG.
+const FA6_CSS = {
+  href: 'https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.7.2/css/all.min.css',
+  integrity: 'sha384-nRgPTkuX86pH8yjPJUAFuASXQSSl2/bBUiNV47vSYpKFxHJhbcrGnmlYpYJMeD7a',
+};
+
+function socialIcon(s, iconSet) {
+  const cls = iconSet === 'fa5' ? s.fa5 : s.fa;
+  if (cls) return `<i class="${esc(cls)}" aria-hidden="true"></i>`;
+  if (s.svg) return icon(s.svg);
+  warnings.push(`Social "${s.name}" has no ${iconSet} icon and no svg fallback.`);
+  return esc(s.name);
+}
+
+function renderSocials(iconSet) {
   const items = data.socials
     .filter((s) => {
       if (isPlaceholder(s.url)) {
@@ -102,12 +119,12 @@ function renderSocials() {
     .map((s) => {
       const external = !s.url.startsWith('mailto:');
       const rel = external ? ' target="_blank" rel="noopener"' : '';
-      return `<li><a ${linkAttrs(s.url)}${rel} aria-label="${esc(s.name)}" title="${esc(s.name)}">${icon(s.icon)}</a></li>`;
+      return `<li><a ${linkAttrs(s.url)}${rel} aria-label="${esc(s.name)}" title="${esc(s.name)}">${socialIcon(s, iconSet)}</a></li>`;
     });
   return `<ul class="vtb-links__socials" aria-label="Follow us">\n    ${items.join('\n    ')}\n  </ul>`;
 }
 
-function renderBody() {
+function renderBody(iconSet) {
   const p = data.profile;
   const year = new Date().getFullYear();
   return `<main class="vtb-links">
@@ -117,7 +134,7 @@ function renderBody() {
     <p class="vtb-links__tagline">${esc(p.tagline)}</p>
   </header>
   ${data.sections.map(renderSection).join('\n  ')}
-  ${renderSocials()}
+  ${renderSocials(iconSet)}
   <p class="vtb-links__footer">&copy; ${year} Vintage Tub &amp; Bath</p>
 </main>`;
 }
@@ -130,7 +147,8 @@ data.sections.forEach((s) =>
   })
 );
 
-const body = renderBody();
+const body = renderBody('fa6');
+const cmsSource = renderBody('fa5');
 const pg = data.page;
 
 // Page-only chrome for the standalone version: grey backdrop and card on wide screens.
@@ -158,6 +176,7 @@ const standalone = `<!DOCTYPE html>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Karla:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="${FA6_CSS.href}" integrity="${FA6_CSS.integrity}" crossorigin="anonymous" referrerpolicy="no-referrer">
 <style>
 ${pageCss}
 ${css}
@@ -175,7 +194,7 @@ ${js}
 // Magento parses CMS/Page Builder content with PHP's HTML4 parser, so the CMS
 // version avoids HTML5 layout elements (and the theme already has its own <main>).
 // It also has no leading HTML comment; build notes live in README.md instead.
-const cmsBody = body
+const cmsBody = cmsSource
   .replace('<main class="vtb-links">', '<div class="vtb-links">')
   .replace('</main>', '</div>')
   .replace('<header>', '<div class="vtb-links__header">')
@@ -201,5 +220,5 @@ writeFileSync(join(root, 'cms/vintagetub-links-cms.html'), cmsSnippet);
 console.log('Wrote index.html and cms/vintagetub-links-cms.html');
 if (warnings.length) {
   console.log('\nWarnings:');
-  warnings.forEach((w) => console.log('  - ' + w));
+  [...new Set(warnings)].forEach((w) => console.log('  - ' + w));
 }
