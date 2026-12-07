@@ -9,7 +9,7 @@ A self-hosted replacement for `linktr.ee/vintagetub`, with no Linktree branding,
 | `src/links.json` | **Edit this.** Profile, sections, links, thumbnails, social icons. |
 | `src/links.css` | Styles, all scoped under `.vtb-links`. |
 | `src/links.js` | Optional carousel arrows (the carousel works without it). |
-| `icons/` | SVG icons from [Tabler Icons](https://tabler.io/icons) (MIT, see `icons/LICENSE-tabler-icons.txt`) for the link buttons, plus the X logo used in the CMS snippet. |
+| `icons/` | SVG icons from [Tabler Icons](https://tabler.io/icons) (MIT, see `icons/LICENSE-tabler-icons.txt`) for the link buttons. `icons/fa/` holds the social icons from [Font Awesome Free](https://fontawesome.com) 6.7.2 (CC BY 4.0, see `icons/fa/LICENSE.txt`). |
 | `build.mjs` | Generates the two outputs below. No dependencies; Node 18+. |
 | `index.html` | **Generated.** Standalone page. Deploy to any static host. |
 | `cms/vintagetub-links-cms.html` | **Generated.** Snippet to paste into a Magento CMS page. |
@@ -29,13 +29,12 @@ The build prints warnings for missing thumbnails and for any `TODO_` placeholder
 
 ### Social icons
 
-Social icons use [Font Awesome](https://fontawesome.com) class names, set per entry in `src/links.json`:
+Social icons come from [Font Awesome](https://fontawesome.com), set per entry in `src/links.json`:
 
-- `fa`: Font Awesome 6 Free classes, used by `index.html`. The page loads Font Awesome 6.7.2 from jsDelivr with an integrity hash; to upgrade, change the version and hash in `FA6_CSS` in `build.mjs`.
-- `fa5`: Font Awesome 5 classes, used by the CMS snippet. vintagetub.com's theme already loads Font Awesome 5 Pro on every page, so the snippet adds no icon download. Don't load Font Awesome 6 on the Magento page: both versions use the same class names and can break the site's own icons.
-- `svg`: fallback file in `icons/` when `fa5` is `null`. Font Awesome 5 has no X logo, so X uses `icons/brand-x-filled.svg` in the CMS snippet.
+- `svg`: a Font Awesome 6 Free SVG in `icons/fa/`, without `.svg` (for example `fa/facebook`). `index.html` inlines these, so the standalone page downloads no icon font. The icons are CC BY 4.0; the build adds a credit comment next to them.
+- `fa5`: Font Awesome 5 classes, used by the CMS snippet. vintagetub.com's theme already loads Font Awesome 5 Pro on every page, so the snippet adds no icon download. Don't load Font Awesome 6 on the Magento page: both versions use the same class names and can break the site's own icons. Font Awesome 5 has no X logo, so X sets `fa5` to `null` and the snippet uses its `svg` instead.
 
-To add a platform, find its icon name on fontawesome.com (check it exists in both v6 Free and v5), add an entry to `socials`, and rebuild.
+To add a platform: copy its SVG from the npm package `@fortawesome/fontawesome-free@6.7.2` (`svgs/brands/` or `svgs/solid/`) into `icons/fa/`, check the icon also exists in Font Awesome 5, add an entry to `socials`, and rebuild.
 
 ### Tracking
 

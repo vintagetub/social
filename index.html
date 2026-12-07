@@ -15,7 +15,6 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Karla:wght@400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.7.2/css/all.min.css" integrity="sha384-nRgPTkuX86pH8yjPJUAFuASXQSSl2/bBUiNV47vSYpKFxHJhbcrGnmlYpYJMeD7a" crossorigin="anonymous" referrerpolicy="no-referrer">
 <style>
 html,body{margin:0;padding:0}
 body{background:#ffffff}
@@ -209,7 +208,9 @@ body{background:#ffffff}
   transition: transform .15s ease;
 }
 .vtb-links__socials a:hover { transform: scale(1.12); }
-.vtb-links__socials svg { width: 26px; height: 26px; }
+/* Font Awesome SVGs are 512 units tall and up to 576 wide; this box fits them all at the
+   same size the icon font drew them (24px tall), centred. */
+.vtb-links__socials svg { width: 28px; height: 24px; fill: currentColor; }
 .vtb-links__socials i { font-size: 24px; line-height: 1; }
 
 .vtb-links__footer {
@@ -236,7 +237,7 @@ body{background:#ffffff}
 <body>
 <main class="vtb-links">
   <header>
-    <img class="vtb-links__avatar" src="images/vintagetub-icon.png" alt="Vintage Tub &amp; Bath logo" width="96" height="96">
+    <img class="vtb-links__avatar" src="images/vintagetub-icon.png" alt="Vintage Tub &amp; Bath logo" width="96" height="96" fetchpriority="high">
     <h1 class="vtb-links__name">Vintage Bath &amp; Home</h1>
     <p class="vtb-links__tagline">Timeless bath &amp; kitchen pieces, for the home you love.</p>
   </header>
@@ -303,15 +304,16 @@ body{background:#ffffff}
     </ul>
   </section>
   <ul class="vtb-links__socials" aria-label="Follow us">
-    <li><a href="https://www.facebook.com/vintagetub" target="_blank" rel="noopener" aria-label="Facebook (opens in new tab)" title="Facebook"><i class="fa-brands fa-facebook" aria-hidden="true"></i></a></li>
-    <li><a href="https://www.instagram.com/vintagetub/" target="_blank" rel="noopener" aria-label="Instagram (opens in new tab)" title="Instagram"><i class="fa-brands fa-instagram" aria-hidden="true"></i></a></li>
-    <li><a href="https://www.tiktok.com/@vintagetub" target="_blank" rel="noopener" aria-label="TikTok (opens in new tab)" title="TikTok"><i class="fa-brands fa-tiktok" aria-hidden="true"></i></a></li>
-    <li><a href="https://www.youtube.com/user/vintagetub" target="_blank" rel="noopener" aria-label="YouTube (opens in new tab)" title="YouTube"><i class="fa-brands fa-youtube" aria-hidden="true"></i></a></li>
-    <li><a href="https://www.linkedin.com/company/vintagetub.com/home/" target="_blank" rel="noopener" aria-label="LinkedIn (opens in new tab)" title="LinkedIn"><i class="fa-brands fa-linkedin" aria-hidden="true"></i></a></li>
-    <li><a href="https://www.pinterest.com/vintagetub/" target="_blank" rel="noopener" aria-label="Pinterest (opens in new tab)" title="Pinterest"><i class="fa-brands fa-pinterest" aria-hidden="true"></i></a></li>
-    <li><a href="https://www.amazon.com/stores/page/150FC742-4388-47F1-885C-F0470BEE01A4" target="_blank" rel="noopener" aria-label="Amazon (opens in new tab)" title="Amazon"><i class="fa-brands fa-amazon" aria-hidden="true"></i></a></li>
-    <li><a href="mailto:customerservice@vintagetub.com" aria-label="Email" title="Email"><i class="fa-solid fa-envelope" aria-hidden="true"></i></a></li>
-    <li><a href="https://twitter.com/VintageTub" target="_blank" rel="noopener" aria-label="X (opens in new tab)" title="X"><i class="fa-brands fa-x-twitter" aria-hidden="true"></i></a></li>
+    <!-- Social icons: Font Awesome Free 6.7.2 by @fontawesome, https://fontawesome.com, CC BY 4.0 -->
+    <li><a href="https://www.facebook.com/vintagetub" target="_blank" rel="noopener" aria-label="Facebook (opens in new tab)" title="Facebook"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path d="M512 256C512 114.6 397.4 0 256 0S0 114.6 0 256C0 376 82.7 476.8 194.2 504.5V334.2H141.4V256h52.8V222.3c0-87.1 39.4-127.5 125-127.5c16.2 0 44.2 3.2 55.7 6.4V172c-6-.6-16.5-1-29.6-1c-42 0-58.2 15.9-58.2 57.2V256h83.6l-14.4 78.2H287V510.1C413.8 494.8 512 386.9 512 256h0z"></path></svg></a></li>
+    <li><a href="https://www.instagram.com/vintagetub/" target="_blank" rel="noopener" aria-label="Instagram (opens in new tab)" title="Instagram"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><path d="M224.1 141c-63.6 0-114.9 51.3-114.9 114.9s51.3 114.9 114.9 114.9S339 319.5 339 255.9 287.7 141 224.1 141zm0 189.6c-41.1 0-74.7-33.5-74.7-74.7s33.5-74.7 74.7-74.7 74.7 33.5 74.7 74.7-33.6 74.7-74.7 74.7zm146.4-194.3c0 14.9-12 26.8-26.8 26.8-14.9 0-26.8-12-26.8-26.8s12-26.8 26.8-26.8 26.8 12 26.8 26.8zm76.1 27.2c-1.7-35.9-9.9-67.7-36.2-93.9-26.2-26.2-58-34.4-93.9-36.2-37-2.1-147.9-2.1-184.9 0-35.8 1.7-67.6 9.9-93.9 36.1s-34.4 58-36.2 93.9c-2.1 37-2.1 147.9 0 184.9 1.7 35.9 9.9 67.7 36.2 93.9s58 34.4 93.9 36.2c37 2.1 147.9 2.1 184.9 0 35.9-1.7 67.7-9.9 93.9-36.2 26.2-26.2 34.4-58 36.2-93.9 2.1-37 2.1-147.8 0-184.8zM398.8 388c-7.8 19.6-22.9 34.7-42.6 42.6-29.5 11.7-99.5 9-132.1 9s-102.7 2.6-132.1-9c-19.6-7.8-34.7-22.9-42.6-42.6-11.7-29.5-9-99.5-9-132.1s-2.6-102.7 9-132.1c7.8-19.6 22.9-34.7 42.6-42.6 29.5-11.7 99.5-9 132.1-9s102.7-2.6 132.1 9c19.6 7.8 34.7 22.9 42.6 42.6 11.7 29.5 9 99.5 9 132.1s2.7 102.7-9 132.1z"></path></svg></a></li>
+    <li><a href="https://www.tiktok.com/@vintagetub" target="_blank" rel="noopener" aria-label="TikTok (opens in new tab)" title="TikTok"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><path d="M448,209.91a210.06,210.06,0,0,1-122.77-39.25V349.38A162.55,162.55,0,1,1,185,188.31V278.2a74.62,74.62,0,1,0,52.23,71.18V0l88,0a121.18,121.18,0,0,0,1.86,22.17h0A122.18,122.18,0,0,0,381,102.39a121.43,121.43,0,0,0,67,20.14Z"></path></svg></a></li>
+    <li><a href="https://www.youtube.com/user/vintagetub" target="_blank" rel="noopener" aria-label="YouTube (opens in new tab)" title="YouTube"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><path d="M549.655 124.083c-6.281-23.65-24.787-42.276-48.284-48.597C458.781 64 288 64 288 64S117.22 64 74.629 75.486c-23.497 6.322-42.003 24.947-48.284 48.597-11.412 42.867-11.412 132.305-11.412 132.305s0 89.438 11.412 132.305c6.281 23.65 24.787 41.5 48.284 47.821C117.22 448 288 448 288 448s170.78 0 213.371-11.486c23.497-6.321 42.003-24.171 48.284-47.821 11.412-42.867 11.412-132.305 11.412-132.305s0-89.438-11.412-132.305zm-317.51 213.508V175.185l142.739 81.205-142.739 81.201z"></path></svg></a></li>
+    <li><a href="https://www.linkedin.com/company/vintagetub.com/home/" target="_blank" rel="noopener" aria-label="LinkedIn (opens in new tab)" title="LinkedIn"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><path d="M416 32H31.9C14.3 32 0 46.5 0 64.3v383.4C0 465.5 14.3 480 31.9 480H416c17.6 0 32-14.5 32-32.3V64.3c0-17.8-14.4-32.3-32-32.3zM135.4 416H69V202.2h66.5V416zm-33.2-243c-21.3 0-38.5-17.3-38.5-38.5S80.9 96 102.2 96c21.2 0 38.5 17.3 38.5 38.5 0 21.3-17.2 38.5-38.5 38.5zm282.1 243h-66.4V312c0-24.8-.5-56.7-34.5-56.7-34.6 0-39.9 27-39.9 54.9V416h-66.4V202.2h63.7v29.2h.9c8.9-16.8 30.6-34.5 62.9-34.5 67.2 0 79.7 44.3 79.7 101.9V416z"></path></svg></a></li>
+    <li><a href="https://www.pinterest.com/vintagetub/" target="_blank" rel="noopener" aria-label="Pinterest (opens in new tab)" title="Pinterest"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 496 512"><path d="M496 256c0 137-111 248-248 248-25.6 0-50.2-3.9-73.4-11.1 10.1-16.5 25.2-43.5 30.8-65 3-11.6 15.4-59 15.4-59 8.1 15.4 31.7 28.5 56.8 28.5 74.8 0 128.7-68.8 128.7-154.3 0-81.9-66.9-143.2-152.9-143.2-107 0-163.9 71.8-163.9 150.1 0 36.4 19.4 81.7 50.3 96.1 4.7 2.2 7.2 1.2 8.3-3.3.8-3.4 5-20.3 6.9-28.1.6-2.5.3-4.7-1.7-7.1-10.1-12.5-18.3-35.3-18.3-56.6 0-54.7 41.4-107.6 112-107.6 60.9 0 103.6 41.5 103.6 100.9 0 67.1-33.9 113.6-78 113.6-24.3 0-42.6-20.1-36.7-44.8 7-29.5 20.5-61.3 20.5-82.6 0-19-10.2-34.9-31.4-34.9-24.9 0-44.9 25.7-44.9 60.2 0 22 7.4 36.8 7.4 36.8s-24.5 103.8-29 123.2c-5 21.4-3 51.6-.9 71.2C65.4 450.9 0 361.1 0 256 0 119 111 8 248 8s248 111 248 248z"></path></svg></a></li>
+    <li><a href="https://www.amazon.com/stores/page/150FC742-4388-47F1-885C-F0470BEE01A4" target="_blank" rel="noopener" aria-label="Amazon (opens in new tab)" title="Amazon"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><path d="M257.2 162.7c-48.7 1.8-169.5 15.5-169.5 117.5 0 109.5 138.3 114 183.5 43.2 6.5 10.2 35.4 37.5 45.3 46.8l56.8-56S341 288.9 341 261.4V114.3C341 89 316.5 32 228.7 32 140.7 32 94 87 94 136.3l73.5 6.8c16.3-49.5 54.2-49.5 54.2-49.5 40.7-.1 35.5 29.8 35.5 69.1zm0 86.8c0 80-84.2 68-84.2 17.2 0-47.2 50.5-56.7 84.2-57.8v40.6zm136 163.5c-7.7 10-70 67-174.5 67S34.2 408.5 9.7 379c-6.8-7.7 1-11.3 5.5-8.3C88.5 415.2 203 488.5 387.7 401c7.5-3.7 13.3 2 5.5 12zm39.8 2.2c-6.5 15.8-16 26.8-21.2 31-5.5 4.5-9.5 2.7-6.5-3.8s19.3-46.5 12.7-55c-6.5-8.3-37-4.3-48-3.2-10.8 1-13 2-14-.3-2.3-5.7 21.7-15.5 37.5-17.5 15.7-1.8 41-.8 46 5.7 3.7 5.1 0 27.1-6.5 43.1z"></path></svg></a></li>
+    <li><a href="mailto:customerservice@vintagetub.com" aria-label="Email" title="Email"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path d="M48 64C21.5 64 0 85.5 0 112c0 15.1 7.1 29.3 19.2 38.4L236.8 313.6c11.4 8.5 27 8.5 38.4 0L492.8 150.4c12.1-9.1 19.2-23.3 19.2-38.4c0-26.5-21.5-48-48-48L48 64zM0 176L0 384c0 35.3 28.7 64 64 64l384 0c35.3 0 64-28.7 64-64l0-208L294.4 339.2c-22.8 17.1-54 17.1-76.8 0L0 176z"></path></svg></a></li>
+    <li><a href="https://twitter.com/VintageTub" target="_blank" rel="noopener" aria-label="X (opens in new tab)" title="X"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path d="M389.2 48h70.6L305.6 224.2 487 464H345L233.7 318.6 106.5 464H35.8L200.7 275.5 26.8 48H172.4L272.9 180.9 389.2 48zM364.4 421.8h39.1L151.1 88h-42L364.4 421.8z"></path></svg></a></li>
   </ul>
   <p class="vtb-links__footer">&copy; <span data-vtb-year>2026</span> Vintage Tub &amp; Bath</p>
 </main>
