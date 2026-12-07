@@ -179,10 +179,10 @@
     { "name": "Instagram", "url": "https://www.instagram.com/vintagetub/", "icon": "brand-instagram-filled" },
     { "name": "TikTok", "url": "https://www.tiktok.com/@vintagetub", "icon": "brand-tiktok-filled" },
     { "name": "YouTube", "url": "https://www.youtube.com/user/vintagetub", "icon": "brand-youtube-filled" },
-    { "name": "LinkedIn", "url": "TODO_LINKEDIN_URL", "icon": "brand-linkedin-filled" },
+    { "name": "LinkedIn", "url": "https://www.linkedin.com/company/vintagetub.com/home/", "icon": "brand-linkedin-filled" },
     { "name": "Pinterest", "url": "https://www.pinterest.com/vintagetub/", "icon": "brand-pinterest-filled" },
-    { "name": "Amazon", "url": "TODO_AMAZON_STORE_URL", "icon": "brand-amazon" },
-    { "name": "Email", "url": "mailto:TODO_EMAIL_ADDRESS", "icon": "mail-filled" },
+    { "name": "Amazon", "url": "https://www.amazon.com/stores/page/150FC742-4388-47F1-885C-F0470BEE01A4", "icon": "brand-amazon" },
+    { "name": "Email", "url": "mailto:customerservice@vintagetub.com", "icon": "mail-filled" },
     { "name": "X", "url": "https://twitter.com/VintageTub", "icon": "brand-x-filled" }
   ]
 }

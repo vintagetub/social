@@ -16,7 +16,7 @@ Build a small web app that replaces our Linktree (`linktr.ee/vintagetub`). It ha
 
 Known facts about the current content:
 - Links use `utm_source=linkinbio`. Two links deliberately keep their own UTM source (Jewel Tone: `utm_source=Instagram`; Harlow Copper tub: `utm_source=amelialawrence`). Keep them unchanged.
-- The LinkedIn, Amazon and email social links are `TODO_` placeholders in `src/links.json`. The team will fill them in through the new admin area.
+- All nine social icons have real URLs, in the same order as on Linktree: Facebook, Instagram, TikTok, YouTube, LinkedIn, Pinterest, Amazon, Email (`customerservice@vintagetub.com`), X.
 - Images are hotlinked from `www.vintagetub.com` (product and blog images). The "Jewel Tone Bathroom Ideas for 2027" link has no thumbnail.
 
 ## Requirements (decided)
