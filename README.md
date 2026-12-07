@@ -44,6 +44,12 @@ Links that used `utm_source=linktree` now use `utm_source=linkinbio`. Medium, ca
 - Jewel Tone Bathroom Ideas: `utm_source=Instagram`
 - Harlow Copper tub (@amelialawrencehome): `utm_source=amelialawrence&utm_medium=instagram&utm_campaign=q226`
 
+## Making changes
+
+1. Ask Claude for the change (for example, "add the Holiday Sale to Current Deals"). Claude edits `src/links.json` on a new branch and runs the build.
+2. Check the change on the branch's preview link.
+3. Claude opens a pull request to `main`. The web team reviews and approves it; only then is it merged and published.
+
 ## Deploying
 
 **Static host** (GitHub Pages, Netlify, Cloudflare Pages, S3 and so on): serve the repo root; `index.html` is the page. Product and blog images load from `www.vintagetub.com`; the brand icon and favicon are in `images/`. The Karla font loads from Google Fonts.

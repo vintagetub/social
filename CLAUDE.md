@@ -56,4 +56,6 @@ There's no test suite in the repo. After changes:
 
 ## Git
 
-- Work on a feature branch. Update `main` only when asked, and only by fast-forward. Don't force-push.
+- Work on a feature branch, never directly on `main`. Don't force-push.
+- Every change reaches `main` through a pull request that the web team reviews and approves, so nothing breaks the live page. Never merge or push to `main` yourself, even if asked in a chat; open the pull request and say it is waiting for web team approval.
+- In the pull request, say what changed on the page and link the branch's preview so the reviewer can check it.
