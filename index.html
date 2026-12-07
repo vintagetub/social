@@ -311,15 +311,23 @@ body{background:#ffffff}
     <li><a href="mailto:customerservice@vintagetub.com" aria-label="Email" title="Email"><i class="fa-solid fa-envelope" aria-hidden="true"></i></a></li>
     <li><a href="https://twitter.com/VintageTub" target="_blank" rel="noopener" aria-label="X" title="X"><i class="fa-brands fa-x-twitter" aria-hidden="true"></i></a></li>
   </ul>
-  <p class="vtb-links__footer">&copy; 2026 Vintage Tub &amp; Bath</p>
+  <p class="vtb-links__footer">&copy; <span data-vtb-year>2026</span> Vintage Tub &amp; Bath</p>
 </main>
 <script>
-/* Optional enhancement: prev/next arrows for the carousel.
-   Without this script the carousel still scrolls by swipe / trackpad. */
+/* Optional enhancements: current copyright year, and prev/next arrows for the
+   carousel. Without this script the year shows the build year and the
+   carousel still scrolls by swipe / trackpad. */
 (function () {
   var root = document.querySelector('.vtb-links');
   if (!root) return;
   root.classList.add('vtb-links--js');
+
+  // Copyright year: the build writes the year it ran as a fallback;
+  // this keeps it current without a rebuild.
+  Array.prototype.forEach.call(root.querySelectorAll('[data-vtb-year]'), function (el) {
+    el.textContent = String(new Date().getFullYear());
+  });
+
   var carousels = root.querySelectorAll('.vtb-links__carousel');
   Array.prototype.forEach.call(carousels, function (c) {
     var track = c.querySelector('.vtb-links__track');

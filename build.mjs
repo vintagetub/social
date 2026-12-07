@@ -135,7 +135,7 @@ function renderBody(iconSet) {
   </header>
   ${data.sections.map(renderSection).join('\n  ')}
   ${renderSocials(iconSet)}
-  <p class="vtb-links__footer">&copy; ${year} Vintage Tub &amp; Bath</p>
+  <p class="vtb-links__footer">&copy; <span data-vtb-year>${year}</span> Vintage Tub &amp; Bath</p>
 </main>`;
 }
 
