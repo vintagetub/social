@@ -54,6 +54,6 @@ Links that used `utm_source=linktree` now use `utm_source=linkinbio`. Medium, ca
 
 **Static host** (GitHub Pages, Netlify, Cloudflare Pages, S3 and so on): serve the repo root; `index.html` is the page. Product and blog images load from `www.vintagetub.com`; the brand icon and favicon are in `images/`. The Karla font loads from Google Fonts.
 
-The CMS snippet can't use relative paths, so the build turns `images/...` into full URLs using `page.assetBase` in `src/links.json`. Change it to `https://social.vintagetub.com/` once that subdomain is live.
+The CMS snippet can't use relative paths, so the build turns `images/...` into full URLs using `page.assetBase` in `src/links.json`. Change it to `https://links.vintagetub.com/` once that subdomain is live.
 
 **Magento CMS page:** create a page (for example URL key `links`) with a blank or 1-column layout, and paste the contents of `cms/vintagetub-links-cms.html` into the HTML/code editor. If Page Builder or the WYSIWYG editor rewrites the markup, use an HTML Code element or turn the editor off. The snippet uses the theme's fonts, with Karla first if the theme already loads it. If the store's CSP or the editor strips `<script>`, only the carousel arrows are lost.
