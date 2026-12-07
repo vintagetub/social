@@ -186,7 +186,9 @@
   transition: transform .15s ease;
 }
 .vtb-links__socials a:hover { transform: scale(1.12); }
-.vtb-links__socials svg { width: 26px; height: 26px; }
+/* Font Awesome SVGs are 512 units tall and up to 576 wide; this box fits them all at the
+   same size the icon font drew them (24px tall), centred. */
+.vtb-links__socials svg { width: 28px; height: 24px; fill: currentColor; }
 .vtb-links__socials i { font-size: 24px; line-height: 1; }
 
 .vtb-links__footer {
@@ -211,7 +213,7 @@
 </style>
 <div class="vtb-links">
   <div class="vtb-links__header">
-    <img class="vtb-links__avatar" src="https://vtb-links.vercel.app/images/vintagetub-icon.png" alt="Vintage Tub &amp; Bath logo" width="96" height="96">
+    <img class="vtb-links__avatar" src="https://vtb-links.vercel.app/images/vintagetub-icon.png" alt="Vintage Tub &amp; Bath logo" width="96" height="96" fetchpriority="high">
     <h1 class="vtb-links__name">Vintage Bath &amp; Home</h1>
     <p class="vtb-links__tagline">Timeless bath &amp; kitchen pieces, for the home you love.</p>
   </div>
@@ -278,6 +280,7 @@
     </ul>
   </div>
   <ul class="vtb-links__socials" aria-label="Follow us">
+    <!-- Social icons: Font Awesome Free 6.7.2 by @fontawesome, https://fontawesome.com, CC BY 4.0 -->
     <li><a href="https://www.facebook.com/vintagetub" target="_blank" rel="noopener" aria-label="Facebook (opens in new tab)" title="Facebook"><i class="fab fa-facebook" aria-hidden="true"></i></a></li>
     <li><a href="https://www.instagram.com/vintagetub/" target="_blank" rel="noopener" aria-label="Instagram (opens in new tab)" title="Instagram"><i class="fab fa-instagram" aria-hidden="true"></i></a></li>
     <li><a href="https://www.tiktok.com/@vintagetub" target="_blank" rel="noopener" aria-label="TikTok (opens in new tab)" title="TikTok"><i class="fab fa-tiktok" aria-hidden="true"></i></a></li>
@@ -286,7 +289,7 @@
     <li><a href="https://www.pinterest.com/vintagetub/" target="_blank" rel="noopener" aria-label="Pinterest (opens in new tab)" title="Pinterest"><i class="fab fa-pinterest" aria-hidden="true"></i></a></li>
     <li><a href="https://www.amazon.com/stores/page/150FC742-4388-47F1-885C-F0470BEE01A4" target="_blank" rel="noopener" aria-label="Amazon (opens in new tab)" title="Amazon"><i class="fab fa-amazon" aria-hidden="true"></i></a></li>
     <li><a href="mailto:customerservice@vintagetub.com" aria-label="Email" title="Email"><i class="fas fa-envelope" aria-hidden="true"></i></a></li>
-    <li><a href="https://twitter.com/VintageTub" target="_blank" rel="noopener" aria-label="X (opens in new tab)" title="X"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" ><path stroke="none" d="M0 0h24v24H0z" fill="none"></path><path d="M8.267 3a1 1 0 0 1 .73 .317l.076 .092l4.274 5.828l5.946 -5.944a1 1 0 0 1 1.497 1.32l-.083 .094l-6.163 6.162l6.262 8.54a1 1 0 0 1 -.697 1.585l-.109 .006h-4.267a1 1 0 0 1 -.73 -.317l-.076 -.092l-4.276 -5.829l-5.944 5.945a1 1 0 0 1 -1.497 -1.32l.083 -.094l6.161 -6.163l-6.26 -8.539a1 1 0 0 1 .697 -1.585l.109 -.006h4.267z"></path></svg></a></li>
+    <li><a href="https://twitter.com/VintageTub" target="_blank" rel="noopener" aria-label="X (opens in new tab)" title="X"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path d="M389.2 48h70.6L305.6 224.2 487 464H345L233.7 318.6 106.5 464H35.8L200.7 275.5 26.8 48H172.4L272.9 180.9 389.2 48zM364.4 421.8h39.1L151.1 88h-42L364.4 421.8z"></path></svg></a></li>
   </ul>
   <p class="vtb-links__footer">&copy; <span data-vtb-year>2026</span> Vintage Tub &amp; Bath</p>
 </div>

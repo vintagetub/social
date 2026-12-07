@@ -184,7 +184,9 @@
   transition: transform .15s ease;
 }
 .vtb-links__socials a:hover { transform: scale(1.12); }
-.vtb-links__socials svg { width: 26px; height: 26px; }
+/* Font Awesome SVGs are 512 units tall and up to 576 wide; this box fits them all at the
+   same size the icon font drew them (24px tall), centred. */
+.vtb-links__socials svg { width: 28px; height: 24px; fill: currentColor; }
 .vtb-links__socials i { font-size: 24px; line-height: 1; }
 
 .vtb-links__footer {

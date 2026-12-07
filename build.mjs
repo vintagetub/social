@@ -45,10 +45,6 @@ function icon(name) {
 const warnings = [];
 const isPlaceholder = (url) => /TODO_/.test(url);
 
-function linkAttrs(url) {
-  return `href="${esc(url)}"`;
-}
-
 function renderButton(item) {
   let lead = '';
   if (item.thumb) {
@@ -56,7 +52,7 @@ function renderButton(item) {
   } else if (item.icon) {
     lead = `<span class="vtb-links__icon">${icon(item.icon)}</span>`;
   }
-  return `<li><a class="vtb-links__btn" ${linkAttrs(item.url)}>${lead}<span>${esc(item.label)}</span></a></li>`;
+  return `<li><a class="vtb-links__btn" href="${esc(item.url)}">${lead}<span>${esc(item.label)}</span></a></li>`;
 }
 
 function renderCarousel(section, idx) {
@@ -64,7 +60,7 @@ function renderCarousel(section, idx) {
   const cards = section.items
     .map(
       (item) =>
-        `<li class="vtb-links__slide"><a class="vtb-links__card" ${linkAttrs(item.url)}>` +
+        `<li class="vtb-links__slide"><a class="vtb-links__card" href="${esc(item.url)}">` +
         `<img src="${esc(item.thumb)}" alt="${esc(item.thumbAlt || '')}" width="300" height="300" loading="lazy" decoding="async">` +
         `<span>${esc(item.label)}</span></a></li>`
     )
@@ -90,39 +86,38 @@ function renderSection(section, idx) {
   </section>`;
 }
 
-// Social icons use Font Awesome classes:
-//   'fa6' -> Font Awesome 6 Free (static page / future app; loaded from the CDN below)
+// Social icons:
+//   'svg' -> Font Awesome 6 Free SVGs in icons/fa/, inlined (standalone page). No icon font
+//            or CDN request; the SVGs are CC BY 4.0, so the output keeps a credit comment.
 //   'fa5' -> Font Awesome 5 Pro classes that vintagetub.com's theme already loads (CMS snippet).
-// FA5 has no X logo, so an entry with fa5: null falls back to its bundled SVG.
-const FA6_CSS = {
-  href: 'https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.7.2/css/all.min.css',
-  integrity: 'sha384-nRgPTkuX86pH8yjPJUAFuASXQSSl2/bBUiNV47vSYpKFxHJhbcrGnmlYpYJMeD7a',
-};
+//            FA5 has no X logo, so an entry with fa5: null uses its SVG there too.
+const FA_CREDIT =
+  '<!-- Social icons: Font Awesome Free 6.7.2 by @fontawesome, https://fontawesome.com, CC BY 4.0 -->';
+
+const socials = data.socials.filter((s) => {
+  if (!isPlaceholder(s.url)) return true;
+  warnings.push(`Social "${s.name}" still has a placeholder URL (${s.url}); it is left out of the output until you fill it in.`);
+  return false;
+});
 
 function socialIcon(s, iconSet) {
-  const cls = iconSet === 'fa5' ? s.fa5 : s.fa;
-  if (cls) return `<i class="${esc(cls)}" aria-hidden="true"></i>`;
+  if (iconSet === 'fa5' && s.fa5) return `<i class="${esc(s.fa5)}" aria-hidden="true"></i>`;
   if (s.svg) return icon(s.svg);
-  warnings.push(`Social "${s.name}" has no ${iconSet} icon and no svg fallback.`);
+  warnings.push(`Social "${s.name}" has no icon for the ${iconSet === 'fa5' ? 'CMS snippet' : 'standalone page'}.`);
   return esc(s.name);
 }
 
 function renderSocials(iconSet) {
-  const items = data.socials
-    .filter((s) => {
-      if (isPlaceholder(s.url)) {
-        warnings.push(`Social "${s.name}" still has a placeholder URL (${s.url}); it is left out of the output until you fill it in.`);
-        return false;
-      }
-      return true;
-    })
-    .map((s) => {
-      const external = !s.url.startsWith('mailto:');
-      const rel = external ? ' target="_blank" rel="noopener"' : '';
-      const label = external ? `${s.name} (opens in new tab)` : s.name;
-      return `<li><a ${linkAttrs(s.url)}${rel} aria-label="${esc(label)}" title="${esc(s.name)}">${socialIcon(s, iconSet)}</a></li>`;
-    });
-  return `<ul class="vtb-links__socials" aria-label="Follow us">\n    ${items.join('\n    ')}\n  </ul>`;
+  const icons = socials.map((s) => socialIcon(s, iconSet));
+  const items = socials.map((s, i) => {
+    const external = !s.url.startsWith('mailto:');
+    const rel = external ? ' target="_blank" rel="noopener"' : '';
+    const label = external ? `${s.name} (opens in new tab)` : s.name;
+    return `<li><a href="${esc(s.url)}"${rel} aria-label="${esc(label)}" title="${esc(s.name)}">${icons[i]}</a></li>`;
+  });
+  const usesFa = socials.some((s, i) => icons[i].startsWith('<svg') && s.svg.startsWith('fa/'));
+  const credit = usesFa ? `${FA_CREDIT}\n    ` : '';
+  return `<ul class="vtb-links__socials" aria-label="Follow us">\n    ${credit}${items.join('\n    ')}\n  </ul>`;
 }
 
 function renderBody(iconSet) {
@@ -130,7 +125,7 @@ function renderBody(iconSet) {
   const year = new Date().getFullYear();
   return `<main class="vtb-links">
   <header>
-    <img class="vtb-links__avatar" src="${esc(p.avatar)}" alt="${esc(p.avatarAlt)}" width="96" height="96">
+    <img class="vtb-links__avatar" src="${esc(p.avatar)}" alt="${esc(p.avatarAlt)}" width="96" height="96" fetchpriority="high">
     <h1 class="vtb-links__name">${esc(p.name)}</h1>
     <p class="vtb-links__tagline">${esc(p.tagline)}</p>
   </header>
@@ -148,7 +143,7 @@ data.sections.forEach((s) =>
   })
 );
 
-const body = renderBody('fa6');
+const body = renderBody('svg');
 const cmsSource = renderBody('fa5');
 const pg = data.page;
 
@@ -177,7 +172,6 @@ const standalone = `<!DOCTYPE html>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Karla:wght@400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="${FA6_CSS.href}" integrity="${FA6_CSS.integrity}" crossorigin="anonymous" referrerpolicy="no-referrer">
 <style>
 ${pageCss}
 ${css}
@@ -195,16 +189,18 @@ ${js}
 // Magento parses CMS/Page Builder content with PHP's HTML4 parser, so the CMS
 // version avoids HTML5 layout elements (and the theme already has its own <main>).
 // It also has no leading HTML comment; build notes live in README.md instead.
-const cmsBody = cmsSource
-  .replace('<main class="vtb-links">', '<div class="vtb-links">')
-  .replace('</main>', '</div>')
-  .replace('<header>', '<div class="vtb-links__header">')
-  .replace('</header>', '</div>')
-  .replace(/<section class="vtb-links__section"/g, '<div role="region" class="vtb-links__section"')
-  .replace(/<\/section>/g, '</div>')
+const cmsReplacements = [
+  ['<main class="vtb-links">', '<div class="vtb-links">'],
+  ['</main>', '</div>'],
+  ['<header>', '<div class="vtb-links__header">'],
+  ['</header>', '</div>'],
+  [/<section class="vtb-links__section"/g, '<div role="region" class="vtb-links__section"'],
+  [/<\/section>/g, '</div>'],
   // Images kept in this repo (src="images/...") need a full URL in the CMS snippet.
-  .replace(/src="images\//g, `src="${data.page.assetBase || ''}images/`);
-if (!data.page.assetBase && /src="images\//.test(cmsSource)) {
+  [/src="images\//g, `src="${pg.assetBase || ''}images/`],
+];
+const cmsBody = cmsReplacements.reduce((html, [from, to]) => html.replace(from, to), cmsSource);
+if (!pg.assetBase && /src="images\//.test(cmsSource)) {
   warnings.push('page.assetBase is not set, so repo images in the CMS snippet use relative paths.');
 }
 
