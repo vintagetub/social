@@ -28,7 +28,8 @@ Self-hosted link-in-bio page for Vintage Tub & Bath ("Vintage Bath & Home"), rep
 
 **Links and tracking:**
 - Links use `utm_source=linkinbio`. Two links intentionally keep their own source (Jewel Tone: `utm_source=Instagram`; Harlow Copper: `utm_source=amelialawrence`). Don't normalise them.
-- Images are hotlinked from `www.vintagetub.com`. The product image URLs include a Magento image-cache folder that can change if the cache is rebuilt.
+- The brand icon (avatar, first button thumbnail) and favicon live in `images/`; the CMS snippet gets full URLs from `page.assetBase`.
+- Other images are hotlinked from `www.vintagetub.com`. The product image URLs include a Magento image-cache folder that can change if the cache is rebuilt.
 - Placeholder URLs containing `TODO_` are left out of the build output with a warning.
 
 **Accessibility (WCAG 2.2 AA):** the page passed an axe-core scan and manual checks; keep it that way.

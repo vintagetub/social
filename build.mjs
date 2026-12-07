@@ -201,7 +201,12 @@ const cmsBody = cmsSource
   .replace('<header>', '<div class="vtb-links__header">')
   .replace('</header>', '</div>')
   .replace(/<section class="vtb-links__section"/g, '<div role="region" class="vtb-links__section"')
-  .replace(/<\/section>/g, '</div>');
+  .replace(/<\/section>/g, '</div>')
+  // Images kept in this repo (src="images/...") need a full URL in the CMS snippet.
+  .replace(/src="images\//g, `src="${data.page.assetBase || ''}images/`);
+if (!data.page.assetBase && /src="images\//.test(cmsSource)) {
+  warnings.push('page.assetBase is not set, so repo images in the CMS snippet use relative paths.');
+}
 
 const cmsSnippet = `<div class="vtb-links-cms">
 <style>

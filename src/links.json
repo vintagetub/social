@@ -3,12 +3,13 @@
     "title": "Vintage Bath & Home | Links",
     "description": "Shop Vintage Tub & Bath today for the best prices on quality products for your kitchen and bath.",
     "ogImage": "https://www.vintagetub.com/media/wysiwyg/blog-images/free_standing_copper_tub_1.jpg",
-    "favicon": "https://www.vintagetub.com/media/favicon/default/Favicon_1.png"
+    "favicon": "images/favicon.png",
+    "assetBase": "https://vintagetub.github.io/social/"
   },
   "profile": {
     "name": "Vintage Bath & Home",
     "tagline": "Timeless bath & kitchen pieces, for the home you love.",
-    "avatar": "https://www.vintagetub.com/media/favicon/default/Favicon_1.png",
+    "avatar": "images/vintagetub-icon.png",
     "avatarAlt": "Vintage Tub & Bath logo"
   },
   "sections": [
@@ -19,7 +20,7 @@
         {
           "label": "Vintage Bath & Home",
           "url": "https://www.vintagetub.com/?utm_medium=social&utm_source=linkinbio&utm_campaign=vintage+bath+%26+home",
-          "thumb": "https://www.vintagetub.com/media/favicon/default/Favicon_1.png"
+          "thumb": "images/vintagetub-icon.png"
         }
       ]
     },
