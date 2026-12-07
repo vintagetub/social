@@ -1,0 +1,204 @@
+/* Vintage Bath & Home link-in-bio page.
+   Everything is scoped under .vtb-links so the same CSS can be pasted into a
+   Magento CMS page without leaking into (or being styled by) the theme. */
+
+.vtb-links {
+  --vtb-bg: #ffffff;
+  --vtb-text: #363a43;
+  --vtb-btn-bg: #363a43;
+  --vtb-btn-bg-hover: #4a4f5a;
+  --vtb-btn-text: #ffffff;
+  --vtb-focus: #8b6f47;
+  box-sizing: border-box;
+  max-width: 580px;
+  margin: 0 auto;
+  padding: 40px 20px 32px;
+  background: var(--vtb-bg);
+  color: var(--vtb-text);
+  font-family: "Karla", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  font-size: 14px;
+  line-height: 1.4;
+  text-align: center;
+  -webkit-font-smoothing: antialiased;
+}
+.vtb-links *,
+.vtb-links *::before,
+.vtb-links *::after { box-sizing: inherit; }
+
+.vtb-links a { color: inherit; text-decoration: none; }
+.vtb-links a:focus-visible,
+.vtb-links button:focus-visible { outline: 3px solid var(--vtb-focus); outline-offset: 2px; }
+
+/* Profile ---------------------------------------------------------------- */
+.vtb-links__avatar {
+  display: block;
+  width: 96px;
+  height: 96px;
+  margin: 0 auto 16px;
+  object-fit: contain;
+}
+.vtb-links__name {
+  margin: 0 0 6px;
+  font-size: 22px;
+  font-weight: 500;
+  letter-spacing: .01em;
+  color: var(--vtb-text);
+}
+.vtb-links__tagline {
+  margin: 0 0 8px;
+  font-size: 14px;
+  color: var(--vtb-text);
+}
+
+/* Sections --------------------------------------------------------------- */
+.vtb-links__section { margin-top: 28px; }
+.vtb-links__heading {
+  margin: 0 0 14px;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--vtb-text);
+}
+.vtb-links__list { list-style: none; margin: 0; padding: 0; }
+.vtb-links__list li + li { margin-top: 14px; }
+
+/* Buttons ---------------------------------------------------------------- */
+.vtb-links__btn {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 56px;
+  padding: 8px 64px;
+  background: var(--vtb-btn-bg);
+  color: var(--vtb-btn-text) !important;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.35;
+  transition: background-color .15s ease, transform .15s ease;
+}
+.vtb-links__btn:hover { background: var(--vtb-btn-bg-hover); }
+.vtb-links__btn:active { transform: scale(.99); }
+
+.vtb-links__thumb,
+.vtb-links__icon {
+  position: absolute;
+  left: 6px;
+  top: 50%;
+  width: 44px;
+  height: 44px;
+  transform: translateY(-50%);
+}
+.vtb-links__thumb { object-fit: cover; background: #fff; }
+.vtb-links__icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--vtb-btn-text);
+}
+.vtb-links__icon svg { width: 26px; height: 26px; }
+
+/* Carousel --------------------------------------------------------------- */
+.vtb-links__carousel { position: relative; }
+.vtb-links__track {
+  display: flex;
+  gap: 12px;
+  margin: 0 -20px;
+  padding: 0 20px 4px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-padding: 0 20px;
+  scrollbar-width: none;
+  list-style: none;
+}
+.vtb-links__track::-webkit-scrollbar { display: none; }
+.vtb-links__slide {
+  flex: 0 0 42%;
+  min-width: 0;
+  max-width: 200px;
+  scroll-snap-align: start;
+}
+.vtb-links__card {
+  display: block;
+  height: 100%;
+  background: var(--vtb-btn-bg);
+  color: var(--vtb-btn-text) !important;
+  text-align: left;
+}
+.vtb-links__card img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  background: #eee;
+}
+.vtb-links__card span {
+  display: block;
+  padding: 12px 12px 14px;
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+.vtb-links__card:hover { background: var(--vtb-btn-bg-hover); }
+
+.vtb-links__arrow {
+  position: absolute;
+  top: calc(50% - 40px);
+  display: none; /* shown by JS only, so the carousel still works without it */
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, .92);
+  color: var(--vtb-text);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, .25);
+  cursor: pointer;
+}
+.vtb-links__arrow svg { width: 20px; height: 20px; }
+.vtb-links__arrow--prev { left: -6px; }
+.vtb-links__arrow--next { right: -6px; }
+.vtb-links--js .vtb-links__arrow { display: flex; }
+.vtb-links__arrow[disabled] { opacity: 0; pointer-events: none; }
+
+/* Social icons ----------------------------------------------------------- */
+.vtb-links__socials {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px;
+  margin: 36px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.vtb-links__socials a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  color: var(--vtb-text);
+  transition: transform .15s ease;
+}
+.vtb-links__socials a:hover { transform: scale(1.12); }
+.vtb-links__socials svg { width: 26px; height: 26px; }
+
+.vtb-links__footer {
+  margin-top: 28px;
+  font-size: 12px;
+  color: #6b6f78;
+}
+
+.vtb-sr-only {
+  position: absolute !important;
+  width: 1px; height: 1px;
+  padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0, 0, 0, 0);
+  white-space: nowrap; border: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vtb-links__btn, .vtb-links__socials a { transition: none; }
+  .vtb-links__track { scroll-behavior: auto; }
+}

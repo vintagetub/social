@@ -1,0 +1,188 @@
+{
+  "page": {
+    "title": "Vintage Bath & Home | Links",
+    "description": "Shop Vintage Tub & Bath today for the best prices on quality products for your kitchen and bath.",
+    "ogImage": "https://www.vintagetub.com/media/wysiwyg/blog-images/free_standing_copper_tub_1.jpg",
+    "favicon": "https://www.vintagetub.com/media/favicon/default/Favicon_1.png"
+  },
+  "profile": {
+    "name": "Vintage Bath & Home",
+    "tagline": "Timeless bath & kitchen pieces, for the home you love.",
+    "avatar": "https://www.vintagetub.com/media/favicon/default/Favicon_1.png",
+    "avatarAlt": "Vintage Tub & Bath logo"
+  },
+  "sections": [
+    {
+      "title": "Shop Vintage Bath & Home",
+      "type": "buttons",
+      "items": [
+        {
+          "label": "Vintage Bath & Home",
+          "url": "https://www.vintagetub.com/?utm_medium=social&utm_source=linkinbio&utm_campaign=vintage+bath+%26+home",
+          "thumb": "https://www.vintagetub.com/media/favicon/default/Favicon_1.png"
+        }
+      ]
+    },
+    {
+      "title": "Current Deals",
+      "type": "buttons",
+      "items": [
+        {
+          "label": "Cyber Week Sale 15% Off Sitewide",
+          "url": "https://www.vintagetub.com/randolph-morris-sale?utm_source=linkinbio&utm_medium=Social&utm_campaign=Cyber+Week+Sale&utm_content=120126"
+        }
+      ]
+    },
+    {
+      "title": "#MyVTB - Shop the Look",
+      "type": "carousel",
+      "items": [
+        {
+          "label": "@ourvintagevictorianhouse",
+          "url": "https://www.vintagetub.com/randolph-morris-bridge-style-kitchen-faucet-with-metal-lever-handles-rmnab511ml-cp-s.html?utm_medium=social&utm_source=linkinbio&utm_campaign=%40ourvintagevictorianhouse",
+          "thumb": "https://www.vintagetub.com/media/catalog/product/cache/7d466b30752faa29720142b07c71bf49/r/a/randolph-morris-rmk511ml-bb-side-spray-faucet-brushed-brass-lifestyle_c68uef29ngu6yhtp.jpg",
+          "thumbAlt": "Bridge style kitchen faucet with metal lever handles"
+        },
+        {
+          "label": "@pia.interiordesign",
+          "url": "https://www.vintagetub.com/randolph-morris-brighton-acrylic-double-ended-freestanding-tub-no-faucet-drillings-rm-brighton.html?utm_medium=social&utm_source=linkinbio&utm_campaign=%40pia.interiordesign",
+          "thumb": "https://www.vintagetub.com/media/catalog/product/cache/7d466b30752faa29720142b07c71bf49/6/3/638939_concept1_classicelegant_traditional_v01-1300x1300.jpg",
+          "thumbAlt": "Brighton acrylic double ended freestanding tub"
+        },
+        {
+          "label": "@amelialawrencehome",
+          "url": "https://www.vintagetub.com/randolph-morris-harlow-copper-freestanding-double-slipper-bathtub-rmc-s.html?utm_source=amelialawrence&utm_medium=instagram&utm_campaign=q226",
+          "thumb": "https://www.vintagetub.com/media/catalog/product/cache/7d466b30752faa29720142b07c71bf49/r/m/rmc-s.jpg",
+          "thumbAlt": "Harlow copper freestanding double slipper bathtub"
+        },
+        {
+          "label": "@amelialawrencehome",
+          "url": "https://www.vintagetub.com/randolph-morris-mason-hill-collection-exposed-cross-handle-shower-set-with-handshower-rmhl2-s.html?utm_medium=social&utm_source=linkinbio&utm_campaign=%40amelialawrencehome",
+          "thumb": "https://www.vintagetub.com/media/catalog/product/cache/7d466b30752faa29720142b07c71bf49/r/m/rmh2-mb_new.jpg",
+          "thumbAlt": "Mason Hill exposed cross handle shower set"
+        },
+        {
+          "label": "@amelialawrencehome",
+          "url": "https://www.vintagetub.com/randolph-morris-victorian-widespread-bathroom-sink-faucet-with-metal-lever-handles-rmb818ml-s.html?utm_medium=social&utm_source=linkinbio&utm_campaign=%40amelialawrencehome",
+          "thumb": "https://www.vintagetub.com/media/catalog/product/cache/7d466b30752faa29720142b07c71bf49/r/m/rmb818ml-s-2_1.jpeg",
+          "thumbAlt": "Victorian widespread bathroom sink faucet"
+        }
+      ]
+    },
+    {
+      "title": "Blogs & Inspiration",
+      "type": "buttons",
+      "items": [
+        {
+          "label": "Jewel Tone Bathroom Ideas for 2027",
+          "url": "https://www.vintagetub.com/designersjournal?utm_source=Instagram&utm_medium=Social&utm_campaign=Designer%2527s+Journal&utm_content=101226",
+          "thumb": null
+        },
+        {
+          "label": "How to Sell Your Home: Bathroom Tips from Realtors",
+          "url": "https://www.vintagetub.com/designersjournal/bathroom-updates-to-sell-your-home?utm_medium=social&utm_source=linkinbio&utm_campaign=how+to+sell+your+home%3A+bathroom+tips+from+realtors",
+          "thumb": "https://www.vintagetub.com/media/wysiwyg/blog-images/bathroom_fixes_for_home_sale.jpg"
+        },
+        {
+          "label": "Boho Interior Design Style Guide",
+          "url": "https://www.vintagetub.com/designersjournal/boho-interior-design-style?utm_medium=social&utm_source=linkinbio&utm_campaign=boho+interior+design+style+guide",
+          "thumb": "https://www.vintagetub.com/media/wysiwyg/fun_boho_bathroom_design.jpg"
+        },
+        {
+          "label": "Freestanding Acrylic Bathtubs: What You Need to Know",
+          "url": "https://www.vintagetub.com/designersjournal/freestanding-acrylic-bathtubs?utm_medium=social&utm_source=linkinbio&utm_campaign=freestanding+acrylic+bathtubs%3A+what+you+need+to+know",
+          "thumb": "https://www.vintagetub.com/media/wysiwyg/Eden_II_Acrylic_Freestanding_Slipper_Tub.jpg"
+        },
+        {
+          "label": "Create a Bathroom Wellness Retreat at Home",
+          "url": "https://www.vintagetub.com/designersjournal/bathroom-wellness?utm_medium=social&utm_source=linkinbio&utm_campaign=create+a+bathroom+wellness+retreat+at+home",
+          "thumb": "https://www.vintagetub.com/media/wysiwyg/create_at_home_spa_freestanding_tub_shades_of_green.jpg"
+        },
+        {
+          "label": "Design Dish: Are Freestanding Tubs Out of Style?",
+          "url": "https://www.vintagetub.com/designersjournal/freestanding-tubs-style?utm_medium=social&utm_source=linkinbio&utm_campaign=design+dish%3A+are+freestanding+tubs+out+of+style%3F",
+          "thumb": "https://www.vintagetub.com/media/wysiwyg/blog-images/free_standing_copper_tub_1.jpg"
+        }
+      ]
+    },
+    {
+      "title": "Shop Social",
+      "type": "buttons",
+      "items": [
+        {
+          "label": "Shop TikTok",
+          "url": "https://www.vintagetub.com/shop-tiktok?utm_medium=social&utm_source=linkinbio&utm_campaign=shop+tiktok",
+          "icon": "brand-tiktok"
+        }
+      ]
+    },
+    {
+      "title": "Shop New Products!",
+      "type": "buttons",
+      "items": [
+        {
+          "label": "Shop New Arrivals!",
+          "url": "https://www.vintagetub.com/new-arrivals.html?utm_medium=social&utm_source=linkinbio&utm_campaign=shop+new+arrivals%21",
+          "icon": "star"
+        },
+        {
+          "label": "Accessible Showers",
+          "url": "https://www.vintagetub.com/bathroom/showers/accessible-showers.html?utm_medium=social&utm_source=linkinbio&utm_campaign=accessible+showers",
+          "icon": "disabled"
+        }
+      ]
+    },
+    {
+      "title": "Helpful Resources",
+      "type": "buttons",
+      "items": [
+        {
+          "label": "Pro Rewards Program",
+          "url": "https://www.vintagetub.com/customer-service/pro-rewards?utm_medium=social&utm_source=linkinbio&utm_campaign=pro+rewards+program",
+          "icon": "tool"
+        },
+        {
+          "label": "Become an Influencer",
+          "url": "https://www.vintagetub.com/influence?utm_medium=social&utm_source=linkinbio&utm_campaign=become+an+influencer",
+          "icon": "carambola"
+        },
+        {
+          "label": "Designers Journal",
+          "url": "https://www.vintagetub.com/designersjournal?utm_medium=social&utm_source=linkinbio&utm_campaign=designers+journal",
+          "icon": "notebook"
+        },
+        {
+          "label": "How To Guides",
+          "url": "https://www.vintagetub.com/how-to-guides?utm_medium=social&utm_source=linkinbio&utm_campaign=how+to+guides",
+          "icon": "question-mark"
+        },
+        {
+          "label": "FAQ",
+          "url": "https://www.vintagetub.com/customer-service/faq?utm_medium=social&utm_source=linkinbio&utm_campaign=faq",
+          "icon": "question-mark"
+        },
+        {
+          "label": "Buying Guides",
+          "url": "https://www.vintagetub.com/buying-guides/?utm_medium=social&utm_source=linkinbio&utm_campaign=buying+guides",
+          "icon": "basket-check"
+        },
+        {
+          "label": "Vintage Tub & Bath Lookbook",
+          "url": "https://www.vintagetub.com/lookbook?utm_medium=social&utm_source=linkinbio&utm_campaign=vintage+tub+%26+bath+lookbook",
+          "icon": "camera"
+        }
+      ]
+    }
+  ],
+  "socials": [
+    { "name": "Facebook", "url": "https://www.facebook.com/vintagetub", "icon": "brand-facebook-filled" },
+    { "name": "Instagram", "url": "https://www.instagram.com/vintagetub/", "icon": "brand-instagram-filled" },
+    { "name": "TikTok", "url": "https://www.tiktok.com/@vintagetub", "icon": "brand-tiktok-filled" },
+    { "name": "YouTube", "url": "https://www.youtube.com/user/vintagetub", "icon": "brand-youtube-filled" },
+    { "name": "LinkedIn", "url": "TODO_LINKEDIN_URL", "icon": "brand-linkedin-filled" },
+    { "name": "Pinterest", "url": "https://www.pinterest.com/vintagetub/", "icon": "brand-pinterest-filled" },
+    { "name": "Amazon", "url": "TODO_AMAZON_STORE_URL", "icon": "brand-amazon" },
+    { "name": "Email", "url": "mailto:TODO_EMAIL_ADDRESS", "icon": "mail-filled" },
+    { "name": "X", "url": "https://twitter.com/VintageTub", "icon": "brand-x-filled" }
+  ]
+}
