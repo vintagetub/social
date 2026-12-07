@@ -4,7 +4,7 @@
     "description": "Shop Vintage Tub & Bath today for the best prices on quality products for your kitchen and bath.",
     "ogImage": "https://www.vintagetub.com/media/wysiwyg/blog-images/free_standing_copper_tub_1.jpg",
     "favicon": "images/favicon.png",
-    "assetBase": "https://vintagetub.github.io/social/"
+    "assetBase": "https://vtb-links.vercel.app/"
   },
   "profile": {
     "name": "Vintage Bath & Home",
