@@ -47,13 +47,15 @@ Links that used `utm_source=linktree` now use `utm_source=linkinbio`. Medium, ca
 ## Making changes
 
 1. Ask Claude for the change (for example, "add the Holiday Sale to Current Deals"). Claude edits `src/links.json` on a new branch and runs the build.
-2. Check the change on the branch's preview link.
+2. Check the change on the branch's Vercel preview link (Vercel builds one for every branch).
 3. Claude opens a pull request to `main`. The web team reviews and approves it; only then is it merged and published.
 
 ## Deploying
 
-**Static host** (GitHub Pages, Netlify, Cloudflare Pages, S3 and so on): serve the repo root; `index.html` is the page. Product and blog images load from `www.vintagetub.com`; the brand icon and favicon are in `images/`. The Karla font loads from Google Fonts.
+**Vercel (current host):** the page is live at https://vtb-links.vercel.app/, deployed from `main`. Every other branch gets its own Vercel preview link. The planned production address is `links.vintagetub.com`.
 
-The CMS snippet can't use relative paths, so the build turns `images/...` into full URLs using `page.assetBase` in `src/links.json`. Change it to `https://links.vintagetub.com/` once that subdomain is live.
+**Any other static host** (Netlify, Cloudflare Pages, S3 and so on): serve the repo root; `index.html` is the page. Product and blog images load from `www.vintagetub.com`; the brand icon and favicon are in `images/`. The Karla font loads from Google Fonts.
+
+The CMS snippet can't use relative paths, so the build turns `images/...` into full URLs using `page.assetBase` in `src/links.json`. It is set to `https://vtb-links.vercel.app/`; change it to `https://links.vintagetub.com/` once that subdomain is live.
 
 **Magento CMS page:** create a page (for example URL key `links`) with a blank or 1-column layout, and paste the contents of `cms/vintagetub-links-cms.html` into the HTML/code editor. If Page Builder or the WYSIWYG editor rewrites the markup, use an HTML Code element or turn the editor off. The snippet uses the theme's fonts, with Karla first if the theme already loads it. If the store's CSP or the editor strips `<script>`, only the carousel arrows are lost.
