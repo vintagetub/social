@@ -102,8 +102,9 @@
 .vtb-links__track {
   display: flex;
   gap: 12px;
-  margin: 0 -20px;
-  padding: 0 20px 4px;
+  /* vertical padding keeps the cards' focus ring from being clipped by the scroller */
+  margin: -6px -20px 0;
+  padding: 6px 20px 8px;
   overflow-x: auto;
   scroll-snap-type: x mandatory;
   scroll-padding: 0 20px;
@@ -160,7 +161,8 @@
 .vtb-links__arrow--prev { left: -6px; }
 .vtb-links__arrow--next { right: -6px; }
 .vtb-links--js .vtb-links__arrow { display: flex; }
-.vtb-links__arrow[disabled] { opacity: 0; pointer-events: none; }
+/* At either end the arrow stays focusable (so keyboard focus is never lost) but is dimmed. */
+.vtb-links__arrow[aria-disabled="true"] { opacity: .35; cursor: default; }
 
 /* Social icons ----------------------------------------------------------- */
 .vtb-links__socials {

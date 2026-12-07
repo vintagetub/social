@@ -104,8 +104,9 @@
 .vtb-links__track {
   display: flex;
   gap: 12px;
-  margin: 0 -20px;
-  padding: 0 20px 4px;
+  /* vertical padding keeps the cards' focus ring from being clipped by the scroller */
+  margin: -6px -20px 0;
+  padding: 6px 20px 8px;
   overflow-x: auto;
   scroll-snap-type: x mandatory;
   scroll-padding: 0 20px;
@@ -162,7 +163,8 @@
 .vtb-links__arrow--prev { left: -6px; }
 .vtb-links__arrow--next { right: -6px; }
 .vtb-links--js .vtb-links__arrow { display: flex; }
-.vtb-links__arrow[disabled] { opacity: 0; pointer-events: none; }
+/* At either end the arrow stays focusable (so keyboard focus is never lost) but is dimmed. */
+.vtb-links__arrow[aria-disabled="true"] { opacity: .35; cursor: default; }
 
 /* Social icons ----------------------------------------------------------- */
 .vtb-links__socials {
@@ -228,7 +230,7 @@
   <div role="region" class="vtb-links__section" aria-labelledby="vtb-sec-2">
     <h2 class="vtb-links__heading" id="vtb-sec-2">#MyVTB - Shop the Look</h2>
     <div class="vtb-links__carousel">
-      <button type="button" class="vtb-links__arrow vtb-links__arrow--prev" aria-controls="vtb-carousel-2" aria-label="Previous"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ><path stroke="none" d="M0 0h24v24H0z" fill="none"></path><path d="M15 6l-6 6l6 6"></path></svg></button>
+      <button type="button" class="vtb-links__arrow vtb-links__arrow--prev" aria-controls="vtb-carousel-2" aria-label="Previous looks"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ><path stroke="none" d="M0 0h24v24H0z" fill="none"></path><path d="M15 6l-6 6l6 6"></path></svg></button>
       <ul class="vtb-links__track" id="vtb-carousel-2">
         <li class="vtb-links__slide"><a class="vtb-links__card" href="https://www.vintagetub.com/randolph-morris-bridge-style-kitchen-faucet-with-metal-lever-handles-rmnab511ml-cp-s.html?utm_medium=social&amp;utm_source=linkinbio&amp;utm_campaign=%40ourvintagevictorianhouse"><img src="https://www.vintagetub.com/media/catalog/product/cache/7d466b30752faa29720142b07c71bf49/r/a/randolph-morris-rmk511ml-bb-side-spray-faucet-brushed-brass-lifestyle_c68uef29ngu6yhtp.jpg" alt="Bridge style kitchen faucet with metal lever handles" width="300" height="300" loading="lazy" decoding="async"><span>@ourvintagevictorianhouse</span></a></li>
         <li class="vtb-links__slide"><a class="vtb-links__card" href="https://www.vintagetub.com/randolph-morris-brighton-acrylic-double-ended-freestanding-tub-no-faucet-drillings-rm-brighton.html?utm_medium=social&amp;utm_source=linkinbio&amp;utm_campaign=%40pia.interiordesign"><img src="https://www.vintagetub.com/media/catalog/product/cache/7d466b30752faa29720142b07c71bf49/6/3/638939_concept1_classicelegant_traditional_v01-1300x1300.jpg" alt="Brighton acrylic double ended freestanding tub" width="300" height="300" loading="lazy" decoding="async"><span>@pia.interiordesign</span></a></li>
@@ -236,7 +238,7 @@
         <li class="vtb-links__slide"><a class="vtb-links__card" href="https://www.vintagetub.com/randolph-morris-mason-hill-collection-exposed-cross-handle-shower-set-with-handshower-rmhl2-s.html?utm_medium=social&amp;utm_source=linkinbio&amp;utm_campaign=%40amelialawrencehome"><img src="https://www.vintagetub.com/media/catalog/product/cache/7d466b30752faa29720142b07c71bf49/r/m/rmh2-mb_new.jpg" alt="Mason Hill exposed cross handle shower set" width="300" height="300" loading="lazy" decoding="async"><span>@amelialawrencehome</span></a></li>
         <li class="vtb-links__slide"><a class="vtb-links__card" href="https://www.vintagetub.com/randolph-morris-victorian-widespread-bathroom-sink-faucet-with-metal-lever-handles-rmb818ml-s.html?utm_medium=social&amp;utm_source=linkinbio&amp;utm_campaign=%40amelialawrencehome"><img src="https://www.vintagetub.com/media/catalog/product/cache/7d466b30752faa29720142b07c71bf49/r/m/rmb818ml-s-2_1.jpeg" alt="Victorian widespread bathroom sink faucet" width="300" height="300" loading="lazy" decoding="async"><span>@amelialawrencehome</span></a></li>
       </ul>
-      <button type="button" class="vtb-links__arrow vtb-links__arrow--next" aria-controls="vtb-carousel-2" aria-label="Next"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ><path stroke="none" d="M0 0h24v24H0z" fill="none"></path><path d="M9 6l6 6l-6 6"></path></svg></button>
+      <button type="button" class="vtb-links__arrow vtb-links__arrow--next" aria-controls="vtb-carousel-2" aria-label="Next looks"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ><path stroke="none" d="M0 0h24v24H0z" fill="none"></path><path d="M9 6l6 6l-6 6"></path></svg></button>
     </div>
   </div>
   <div role="region" class="vtb-links__section" aria-labelledby="vtb-sec-3">
@@ -276,15 +278,15 @@
     </ul>
   </div>
   <ul class="vtb-links__socials" aria-label="Follow us">
-    <li><a href="https://www.facebook.com/vintagetub" target="_blank" rel="noopener" aria-label="Facebook" title="Facebook"><i class="fab fa-facebook" aria-hidden="true"></i></a></li>
-    <li><a href="https://www.instagram.com/vintagetub/" target="_blank" rel="noopener" aria-label="Instagram" title="Instagram"><i class="fab fa-instagram" aria-hidden="true"></i></a></li>
-    <li><a href="https://www.tiktok.com/@vintagetub" target="_blank" rel="noopener" aria-label="TikTok" title="TikTok"><i class="fab fa-tiktok" aria-hidden="true"></i></a></li>
-    <li><a href="https://www.youtube.com/user/vintagetub" target="_blank" rel="noopener" aria-label="YouTube" title="YouTube"><i class="fab fa-youtube" aria-hidden="true"></i></a></li>
-    <li><a href="https://www.linkedin.com/company/vintagetub.com/home/" target="_blank" rel="noopener" aria-label="LinkedIn" title="LinkedIn"><i class="fab fa-linkedin" aria-hidden="true"></i></a></li>
-    <li><a href="https://www.pinterest.com/vintagetub/" target="_blank" rel="noopener" aria-label="Pinterest" title="Pinterest"><i class="fab fa-pinterest" aria-hidden="true"></i></a></li>
-    <li><a href="https://www.amazon.com/stores/page/150FC742-4388-47F1-885C-F0470BEE01A4" target="_blank" rel="noopener" aria-label="Amazon" title="Amazon"><i class="fab fa-amazon" aria-hidden="true"></i></a></li>
+    <li><a href="https://www.facebook.com/vintagetub" target="_blank" rel="noopener" aria-label="Facebook (opens in new tab)" title="Facebook"><i class="fab fa-facebook" aria-hidden="true"></i></a></li>
+    <li><a href="https://www.instagram.com/vintagetub/" target="_blank" rel="noopener" aria-label="Instagram (opens in new tab)" title="Instagram"><i class="fab fa-instagram" aria-hidden="true"></i></a></li>
+    <li><a href="https://www.tiktok.com/@vintagetub" target="_blank" rel="noopener" aria-label="TikTok (opens in new tab)" title="TikTok"><i class="fab fa-tiktok" aria-hidden="true"></i></a></li>
+    <li><a href="https://www.youtube.com/user/vintagetub" target="_blank" rel="noopener" aria-label="YouTube (opens in new tab)" title="YouTube"><i class="fab fa-youtube" aria-hidden="true"></i></a></li>
+    <li><a href="https://www.linkedin.com/company/vintagetub.com/home/" target="_blank" rel="noopener" aria-label="LinkedIn (opens in new tab)" title="LinkedIn"><i class="fab fa-linkedin" aria-hidden="true"></i></a></li>
+    <li><a href="https://www.pinterest.com/vintagetub/" target="_blank" rel="noopener" aria-label="Pinterest (opens in new tab)" title="Pinterest"><i class="fab fa-pinterest" aria-hidden="true"></i></a></li>
+    <li><a href="https://www.amazon.com/stores/page/150FC742-4388-47F1-885C-F0470BEE01A4" target="_blank" rel="noopener" aria-label="Amazon (opens in new tab)" title="Amazon"><i class="fab fa-amazon" aria-hidden="true"></i></a></li>
     <li><a href="mailto:customerservice@vintagetub.com" aria-label="Email" title="Email"><i class="fas fa-envelope" aria-hidden="true"></i></a></li>
-    <li><a href="https://twitter.com/VintageTub" target="_blank" rel="noopener" aria-label="X" title="X"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" ><path stroke="none" d="M0 0h24v24H0z" fill="none"></path><path d="M8.267 3a1 1 0 0 1 .73 .317l.076 .092l4.274 5.828l5.946 -5.944a1 1 0 0 1 1.497 1.32l-.083 .094l-6.163 6.162l6.262 8.54a1 1 0 0 1 -.697 1.585l-.109 .006h-4.267a1 1 0 0 1 -.73 -.317l-.076 -.092l-4.276 -5.829l-5.944 5.945a1 1 0 0 1 -1.497 -1.32l.083 -.094l6.161 -6.163l-6.26 -8.539a1 1 0 0 1 .697 -1.585l.109 -.006h4.267z"></path></svg></a></li>
+    <li><a href="https://twitter.com/VintageTub" target="_blank" rel="noopener" aria-label="X (opens in new tab)" title="X"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" ><path stroke="none" d="M0 0h24v24H0z" fill="none"></path><path d="M8.267 3a1 1 0 0 1 .73 .317l.076 .092l4.274 5.828l5.946 -5.944a1 1 0 0 1 1.497 1.32l-.083 .094l-6.163 6.162l6.262 8.54a1 1 0 0 1 -.697 1.585l-.109 .006h-4.267a1 1 0 0 1 -.73 -.317l-.076 -.092l-4.276 -5.829l-5.944 5.945a1 1 0 0 1 -1.497 -1.32l.083 -.094l6.161 -6.163l-6.26 -8.539a1 1 0 0 1 .697 -1.585l.109 -.006h4.267z"></path></svg></a></li>
   </ul>
   <p class="vtb-links__footer">&copy; <span data-vtb-year>2026</span> Vintage Tub &amp; Bath</p>
 </div>
@@ -303,6 +305,9 @@
     el.textContent = String(new Date().getFullYear());
   });
 
+  var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)');
+  function behavior() { return reduceMotion && reduceMotion.matches ? 'auto' : 'smooth'; }
+
   var carousels = root.querySelectorAll('.vtb-links__carousel');
   Array.prototype.forEach.call(carousels, function (c) {
     var track = c.querySelector('.vtb-links__track');
@@ -313,12 +318,30 @@
       var card = track.querySelector('.vtb-links__card');
       return card ? card.getBoundingClientRect().width + 12 : track.clientWidth * 0.8;
     }
+    // aria-disabled rather than disabled: a disabled button drops keyboard focus to the page.
     function update() {
-      prev.disabled = track.scrollLeft <= 2;
-      next.disabled = track.scrollLeft + track.clientWidth >= track.scrollWidth - 2;
+      prev.setAttribute('aria-disabled', String(track.scrollLeft <= 2));
+      next.setAttribute('aria-disabled', String(track.scrollLeft + track.clientWidth >= track.scrollWidth - 2));
     }
-    prev.addEventListener('click', function () { track.scrollBy({ left: -step(), behavior: 'smooth' }); });
-    next.addEventListener('click', function () { track.scrollBy({ left: step(), behavior: 'smooth' }); });
+    function go(dir) {
+      return function () {
+        if ((dir < 0 ? prev : next).getAttribute('aria-disabled') === 'true') return;
+        track.scrollBy({ left: dir * step(), behavior: behavior() });
+      };
+    }
+    prev.addEventListener('click', go(-1));
+    next.addEventListener('click', go(1));
+    // Bring a card fully into view when it receives keyboard focus.
+    track.addEventListener('focusin', function (e) {
+      var slide = e.target.closest ? e.target.closest('.vtb-links__slide') : null;
+      if (!slide) return;
+      var pad = parseFloat(getComputedStyle(track).paddingLeft) || 0;
+      var left = slide.offsetLeft - track.offsetLeft;
+      var view = track.scrollLeft, width = track.clientWidth;
+      if (left - pad < view || left + slide.offsetWidth > view + width - pad) {
+        track.scrollTo({ left: left - pad, behavior: behavior() });
+      }
+    });
     track.addEventListener('scroll', update, { passive: true });
     window.addEventListener('resize', update);
     update();

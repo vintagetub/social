@@ -70,11 +70,11 @@ function renderCarousel(section, idx) {
     )
     .join('\n        ');
   return `<div class="vtb-links__carousel">
-      <button type="button" class="vtb-links__arrow vtb-links__arrow--prev" aria-controls="${id}" aria-label="Previous">${icon('chevron-left')}</button>
+      <button type="button" class="vtb-links__arrow vtb-links__arrow--prev" aria-controls="${id}" aria-label="Previous looks">${icon('chevron-left')}</button>
       <ul class="vtb-links__track" id="${id}">
         ${cards}
       </ul>
-      <button type="button" class="vtb-links__arrow vtb-links__arrow--next" aria-controls="${id}" aria-label="Next">${icon('chevron-right')}</button>
+      <button type="button" class="vtb-links__arrow vtb-links__arrow--next" aria-controls="${id}" aria-label="Next looks">${icon('chevron-right')}</button>
     </div>`;
 }
 
@@ -119,7 +119,8 @@ function renderSocials(iconSet) {
     .map((s) => {
       const external = !s.url.startsWith('mailto:');
       const rel = external ? ' target="_blank" rel="noopener"' : '';
-      return `<li><a ${linkAttrs(s.url)}${rel} aria-label="${esc(s.name)}" title="${esc(s.name)}">${socialIcon(s, iconSet)}</a></li>`;
+      const label = external ? `${s.name} (opens in new tab)` : s.name;
+      return `<li><a ${linkAttrs(s.url)}${rel} aria-label="${esc(label)}" title="${esc(s.name)}">${socialIcon(s, iconSet)}</a></li>`;
     });
   return `<ul class="vtb-links__socials" aria-label="Follow us">\n    ${items.join('\n    ')}\n  </ul>`;
 }
